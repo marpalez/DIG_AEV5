@@ -1,0 +1,22 @@
+Esta aplicación es un debugger con inteligencia artificial que explica errores de Python a partir de una pregunta o de una captura de pantalla.
+La actividad AEV5 parte de la AEV4 y la prepara para publicarla en internet usando Railway.
+En la AEV4 el modelo Gemma se ejecutaba en local con Ollama, mientras que en la AEV5 se usa la API de Gemini en la nube.
+El modelo que usa la aplicación es Gemini Flash Lite, un modelo multimodal que entiende texto e imágenes.
+Un modelo multimodal puede recibir una imagen y una pregunta a la vez, por eso ya no hace falta EasyOCR para leer el texto de la captura.
+Eliminar EasyOCR hace la aplicación mucho más ligera porque no necesita instalar PyTorch.
+La interfaz web está hecha con Gradio, que crea la página con una caja de texto, una subida de imagen y una caja de respuesta.
+El RAG busca en los apuntes las frases que contienen palabras de la pregunta y se las pasa al modelo como contexto.
+La clave de la API se guarda en el archivo env, que está en el gitignore para que nunca se suba a GitHub.
+En Railway la clave se configura en el panel de Variables con el nombre GEMINI_API_KEY.
+La función os getenv lee la clave y el puerto desde las variables de entorno, así el mismo código funciona en local y en Railway.
+Railway asigna el puerto de la aplicación mediante la variable PORT y la aplicación debe escuchar en todas las direcciones para recibir conexiones externas.
+El archivo requirements contiene las librerías necesarias: gradio, google-genai, pillow y python-dotenv.
+Si la API devuelve el error 429 significa que se ha agotado la cuota gratuita y hay que esperar.
+Si la API devuelve el error 404 significa que el modelo no existe o no está disponible para tu clave.
+Si la API devuelve el error 400 o 403 significa que la clave no es válida.
+Un NameError ocurre cuando se usa una variable que no ha sido definida, por ejemplo escribir print(hola) sin comillas.
+Para imprimir un texto en Python hay que ponerlo entre comillas, por ejemplo print("hola").
+Un SyntaxError aparece cuando el código no respeta la gramática de Python, como olvidar los dos puntos al final de un if.
+Un IndentationError indica que la sangría del código no es correcta.
+Un TypeError ocurre al operar con tipos incompatibles, como sumar un número y un texto.
+Un ModuleNotFoundError significa que falta instalar una librería o que no está en el requirements.

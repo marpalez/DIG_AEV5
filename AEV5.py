@@ -27,7 +27,6 @@ app = gr.Interface(
     outputs=gr.Textbox(label="Respuesta", lines=15),
     title="Debugger AEV5",
     description="Escribe una pregunta o sube una captura de un error de Python.",
-    examples=[["", str(BASE_DIR / "assets" / "captura_error.png")]],
     flagging_mode="never",
 )
 

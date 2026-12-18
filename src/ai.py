@@ -2,7 +2,7 @@ from google import genai
 from google.genai import errors
 
 from src.config import GEMINI_API_KEY, MODEL
-from src.memoria import load_memory
+
 
 def ask_model(prompt, imagen=None):
     try:
